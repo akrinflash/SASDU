@@ -6,7 +6,8 @@ var KEY = 'sasdu_v2';
 // старый ключ, нужен чтобы перенести данные из первой версии
 var OLDKEY = 'student_assistant_v1';
 
-// расписание: 0 это пн, 1 вт и так далее. пара = [начало, конец, предмет, группа, ауд.]
+// расписание на одну неделю, оно повторяется каждую неделю без конца.
+// 0 это пн, 1 вт и так далее. пара = [начало, конец, предмет, группа, ауд.]
 var SCH = {
 0: [['08:30','10:20','MAT 156','14-P','F304'],['13:30','14:20','MDE 153','19-N','VR 2'],['14:30','16:20','MDE 003','52-P','I 103']],
 1: [['08:30','10:20','MAT 137','06-L','I 303'],['10:30','12:20','CSS 105','09-N','G304'],['17:30','18:20','MDE 291','04-P','SH 1']],
@@ -16,8 +17,8 @@ var SCH = {
 };
 // все надписи на двух языках. хочешь поменять текст — меняй тут
 var L = {
-ru: { today:'Сегодня', calendar:'Календарь', money:'Деньги', more:'Ещё', add:'Добавить', event:'Событие', plan:'План', expense:'Расход', hi:'Привет!', hello:'Привет', loginTitle:'Вход', loginSub:'Войдите, чтобы увидеть своё расписание и планы', regTitle:'Создать аккаунт', regSub:'Данные хранятся отдельно для каждого аккаунта', name:'Имя', email:'Почта', pass:'Пароль', passHint:'Минимум 8 символов', loginBtn:'Войти', regBtn:'Создать аккаунт', haveAcc:'Уже есть аккаунт?', noAcc:'Нет аккаунта?', logout:'Выйти', delacc:'Удалить аккаунт', delaccq:'Удалить аккаунт и все его данные? Это нельзя отменить.', localNote:'Аккаунт хранится только в этом браузере. На другом устройстве нужно создать новый.', errEmail:'Проверьте адрес почты', errName:'Введите имя', errPass:'Пароль должен быть не короче 8 символов', errExists:'Аккаунт с такой почтой уже есть. Войдите', errBad:'Неверная почта или пароль', errCrypto:'Браузер не поддерживает безопасный вход. Откройте сайт по https', storeWarn:'Браузер не даёт сохранять данные (приватный режим или запрет хранилища). После закрытия вкладки всё пропадёт.', next:'Следующая пара через', min:'мин', nonext:'Пар больше нет', room:'ауд.', deadlines:'Дедлайны', nodl:'Дедлайнов нет', magic:'Скоро: пришли сообщение из чата, фото или голос — агент сам создаст событие', soon:'Скоро', noclass:'Ничего нет', title:'Название', date:'Дата', time:'Время', amount:'Сумма, ₸', cat:'Категория', note:'Заметка', save:'Сохранить', close:'Закрыть', del:'Удалить', settings:'Настройки', lang:'Язык · Language', balance:'Остаток денег, ₸', payday:'Следующая стипендия', termEnd:'Последний день занятий', exp:'Экспорт данных', wipe:'Удалить все данные', wipeq:'Удалить все планы и расходы?', priv:'Данные хранятся только в вашем браузере и никуда не отправляются.', perDay:'Можно тратить в день', left:'Остаток', until:'до', spent:'Сегодня потрачено', of:'из', where:'Куда уходят деньги', last:'Последние траты', noexp:'Трат пока нет', hint:'Укажите остаток и дату стипендии в настройках', food:'Еда', transport:'Транспорт', fun:'Развлечения', other:'Другое', lClass:'Пары', lOwn:'Личное', lPlan:'Дедлайн' },
-en: { today:'Today', calendar:'Calendar', money:'Money', more:'More', add:'Add', event:'Event', plan:'Plan', expense:'Expense', hi:'Hi there!', hello:'Hi', loginTitle:'Log in', loginSub:'Log in to see your schedule and plans', regTitle:'Create account', regSub:'Data is stored separately for each account', name:'Name', email:'Email', pass:'Password', passHint:'At least 8 characters', loginBtn:'Log in', regBtn:'Create account', haveAcc:'Already have an account?', noAcc:'No account yet?', logout:'Log out', delacc:'Delete account', delaccq:'Delete the account and all its data? This cannot be undone.', localNote:'The account lives only in this browser. On another device you need to create a new one.', errEmail:'Check the email address', errName:'Enter your name', errPass:'Password must be at least 8 characters', errExists:'An account with this email already exists. Log in', errBad:'Wrong email or password', errCrypto:'Your browser does not support secure login. Open the site over https', storeWarn:'Your browser blocks saving data (private mode or storage disabled). Everything will be lost when you close the tab.', next:'Next class in', min:'min', nonext:'No more classes today', room:'room', deadlines:'Deadlines', nodl:'No deadlines', magic:'Coming soon: send a chat message, photo or voice note and the agent creates the event', soon:'Soon', noclass:'Nothing planned', title:'Title', date:'Date', time:'Time', amount:'Amount, ₸', cat:'Category', note:'Note', save:'Save', close:'Close', del:'Delete', settings:'Settings', lang:'Язык · Language', balance:'Money left, ₸', payday:'Next stipend date', termEnd:'Last day of classes', exp:'Export data', wipe:'Delete all data', wipeq:'Delete all plans and expenses?', priv:'Your data stays in your browser and is never sent anywhere.', perDay:'You can spend per day', left:'Balance', until:'until', spent:'Spent today', of:'of', where:'Where the money goes', last:'Recent expenses', noexp:'No expenses yet', hint:'Set your balance and stipend date in Settings', food:'Food', transport:'Transport', fun:'Fun', other:'Other', lClass:'Classes', lOwn:'Personal', lPlan:'Deadline' }
+ru: { today:'Сегодня', calendar:'Календарь', money:'Деньги', more:'Ещё', add:'Добавить', event:'Событие', plan:'План', expense:'Расход', hi:'Привет!', hello:'Привет', loginTitle:'Вход', loginSub:'Войдите, чтобы увидеть своё расписание и планы', regTitle:'Создать аккаунт', regSub:'Данные хранятся отдельно для каждого аккаунта', name:'Имя', email:'Почта', pass:'Пароль', passHint:'Минимум 8 символов', loginBtn:'Войти', regBtn:'Создать аккаунт', haveAcc:'Уже есть аккаунт?', noAcc:'Нет аккаунта?', logout:'Выйти', delacc:'Удалить аккаунт', delaccq:'Удалить аккаунт и все его данные? Это нельзя отменить.', localNote:'Аккаунт хранится только в этом браузере. На другом устройстве нужно создать новый.', errEmail:'Проверьте адрес почты', errName:'Введите имя', errPass:'Пароль должен быть не короче 8 символов', errExists:'Аккаунт с такой почтой уже есть. Войдите', errBad:'Неверная почта или пароль', errCrypto:'Браузер не поддерживает безопасный вход. Откройте сайт по https', storeWarn:'Браузер не даёт сохранять данные (приватный режим или запрет хранилища). После закрытия вкладки всё пропадёт.', next:'Следующая пара через', min:'мин', nonext:'Пар больше нет', room:'ауд.', deadlines:'Дедлайны', nodl:'Дедлайнов нет', magic:'Скоро: пришли сообщение из чата, фото или голос — агент сам создаст событие', soon:'Скоро', noclass:'Ничего нет', title:'Название', date:'Дата', time:'Время', amount:'Сумма, ₸', cat:'Категория', note:'Заметка', save:'Сохранить', close:'Закрыть', del:'Удалить', settings:'Настройки', lang:'Язык · Language', balance:'Остаток денег, ₸', payday:'Следующая стипендия', exp:'Экспорт данных', wipe:'Удалить все данные', wipeq:'Удалить все планы и расходы?', priv:'Данные хранятся только в вашем браузере и никуда не отправляются.', perDay:'Можно тратить в день', left:'Остаток', until:'до', spent:'Сегодня потрачено', of:'из', where:'Куда уходят деньги', last:'Последние траты', noexp:'Трат пока нет', hint:'Укажите остаток и дату стипендии в настройках', food:'Еда', transport:'Транспорт', fun:'Развлечения', other:'Другое', lClass:'Пары', lOwn:'Личное', lPlan:'Дедлайн' },
+en: { today:'Today', calendar:'Calendar', money:'Money', more:'More', add:'Add', event:'Event', plan:'Plan', expense:'Expense', hi:'Hi there!', hello:'Hi', loginTitle:'Log in', loginSub:'Log in to see your schedule and plans', regTitle:'Create account', regSub:'Data is stored separately for each account', name:'Name', email:'Email', pass:'Password', passHint:'At least 8 characters', loginBtn:'Log in', regBtn:'Create account', haveAcc:'Already have an account?', noAcc:'No account yet?', logout:'Log out', delacc:'Delete account', delaccq:'Delete the account and all its data? This cannot be undone.', localNote:'The account lives only in this browser. On another device you need to create a new one.', errEmail:'Check the email address', errName:'Enter your name', errPass:'Password must be at least 8 characters', errExists:'An account with this email already exists. Log in', errBad:'Wrong email or password', errCrypto:'Your browser does not support secure login. Open the site over https', storeWarn:'Your browser blocks saving data (private mode or storage disabled). Everything will be lost when you close the tab.', next:'Next class in', min:'min', nonext:'No more classes today', room:'room', deadlines:'Deadlines', nodl:'No deadlines', magic:'Coming soon: send a chat message, photo or voice note and the agent creates the event', soon:'Soon', noclass:'Nothing planned', title:'Title', date:'Date', time:'Time', amount:'Amount, ₸', cat:'Category', note:'Note', save:'Save', close:'Close', del:'Delete', settings:'Settings', lang:'Язык · Language', balance:'Money left, ₸', payday:'Next stipend date', exp:'Export data', wipe:'Delete all data', wipeq:'Delete all plans and expenses?', priv:'Your data stays in your browser and is never sent anywhere.', perDay:'You can spend per day', left:'Balance', until:'until', spent:'Spent today', of:'of', where:'Where the money goes', last:'Recent expenses', noexp:'No expenses yet', hint:'Set your balance and stipend date in Settings', food:'Food', transport:'Transport', fun:'Fun', other:'Other', lClass:'Classes', lOwn:'Personal', lPlan:'Deadline' }
 };
 // категории расходов
 var CATS = ['food', 'transport', 'fun', 'other'];
@@ -49,12 +50,13 @@ return d;
 }
 // стандартные данные нового аккаунта
 function defaults() {
-return { termEnd: '2026-12-18', balance: 0, payday: ymd(new Date(Date.now() + 14 * 864e5)), items: [], exp: [] };
+return { balance: 0, payday: ymd(new Date(Date.now() + 14 * 864e5)), items: [], exp: [] };
 }
 // если кто-то уже входил раньше, поднимаем его данные
 function openSession() {
 if (!(R.session && R.users[R.session])) { R.session = null; S = null; return; }
 S = Object.assign(defaults(), R.data[R.session]);
+delete S.termEnd;
 }
 // сохраняем после любого изменения
 function save() {
@@ -107,7 +109,7 @@ openSession(); save(); render();
 // собираем всё за день: пары + свои события и планы
 function rows(d) {
 var k = ymd(d), w = (d.getDay() + 6) % 7, r = [];
-if (k <= S.termEnd) (SCH[w] || []).forEach(function (c) { r.push({ s: c[0], e: c[1], t: c[2], sub: T('room') + ' ' + c[4] + ' · ' + c[3], c: '#2F5BFF', cls: 1 }); });
+(SCH[w] || []).forEach(function (c) { r.push({ s: c[0], e: c[1], t: c[2], sub: T('room') + ' ' + c[4] + ' · ' + c[3], c: '#2F5BFF', cls: 1 }); });
 S.items.forEach(function (i) { if (i.date === k) r.push({ s: i.time || '', e: '', t: i.title, sub: T(i.type), c: i.type === 'plan' ? '#D9480F' : '#E39A1B', id: i.id }); });
 return r.sort(function (a, b) { return a.s.localeCompare(b.s); });
 }
@@ -155,7 +157,7 @@ var first = new Date(ui.y, ui.m, 1), off = (first.getDay() + 6) % 7, dim = new D
 for (var i = 0; i < cells; i++) {
 var d = new Date(ui.y, ui.m, 1 - off + i), k = ymd(d), inM = d.getMonth() === ui.m, dots = '';
 if (inM) {
-if (k <= S.termEnd && SCH[(d.getDay() + 6) % 7]) dots += '<i style="background:#2F5BFF"></i>';
+if (SCH[(d.getDay() + 6) % 7]) dots += '<i style="background:#2F5BFF"></i>';
 if (S.items.some(function (x) { return x.date === k && x.type === 'event'; })) dots += '<i style="background:#E39A1B"></i>';
 if (S.items.some(function (x) { return x.date === k && x.type === 'plan'; })) dots += '<i style="background:#D9480F"></i>';
 }
@@ -217,7 +219,6 @@ accountCard() +
 ['ru', 'en'].map(function (l) { return '<button class="opt' + (R.lang === l ? ' on' : '') + '" data-a="lang" data-v="' + l + '">' + (l === 'ru' ? 'Русский' : 'English') + (R.lang === l ? '<span style="color:#2F5BFF">✓</span>' : '') + '</button>'; }).join('') + '</div></div>' +
 '<label>' + T('balance') + '<input type="number" inputmode="decimal" data-k="balance" value="' + S.balance + '"></label>' +
 '<label>' + T('payday') + '<input type="date" data-k="payday" value="' + S.payday + '"></label>' +
-'<label>' + T('termEnd') + '<input type="date" data-k="termEnd" value="' + S.termEnd + '"></label>' +
 '<button class="btn g" data-a="export">' + T('exp') + '</button><button class="btn g" style="color:#B3350A" data-a="wipe">' + T('wipe') + '</button><button class="btn g" style="color:#B3350A" data-a="delacc">' + T('delacc') + '</button>' +
 '<p class="mut" style="margin:0">' + T('priv') + '</p>';
 }
