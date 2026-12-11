@@ -2,7 +2,9 @@
 'use strict';
 
 // под этим именем всё лежит в памяти браузера
-var KEY = 'student_assistant_v1';
+var KEY = 'sasdu_v2';
+// старый ключ, нужен чтобы перенести данные из первой версии
+var OLDKEY = 'student_assistant_v1';
 
 // расписание: 0 это пн, 1 вт и так далее. пара = [начало, конец, предмет, группа, ауд.]
 var SCH = {
@@ -14,8 +16,8 @@ var SCH = {
 };
 // все надписи на двух языках. хочешь поменять текст — меняй тут
 var L = {
-ru: { today:'Сегодня', calendar:'Календарь', money:'Деньги', more:'Ещё', add:'Добавить', event:'Событие', plan:'План', expense:'Расход', hi:'Привет!', next:'Следующая пара через', min:'мин', nonext:'Пар больше нет', room:'ауд.', deadlines:'Дедлайны', nodl:'Дедлайнов нет', magic:'Скоро: пришли сообщение из чата, фото или голос — агент сам создаст событие', soon:'Скоро', noclass:'Ничего нет', title:'Название', date:'Дата', time:'Время', amount:'Сумма, ₸', cat:'Категория', note:'Заметка', save:'Сохранить', close:'Закрыть', del:'Удалить', settings:'Настройки', lang:'Язык · Language', balance:'Остаток денег, ₸', payday:'Следующая стипендия', termEnd:'Последний день занятий', exp:'Экспорт данных', wipe:'Удалить все данные', wipeq:'Удалить все планы и расходы?', priv:'Данные хранятся только в вашем браузере и никуда не отправляются.', perDay:'Можно тратить в день', left:'Остаток', until:'до', spent:'Сегодня потрачено', of:'из', where:'Куда уходят деньги', last:'Последние траты', noexp:'Трат пока нет', hint:'Укажите остаток и дату стипендии в настройках', food:'Еда', transport:'Транспорт', fun:'Развлечения', other:'Другое', lClass:'Пары', lOwn:'Личное', lPlan:'Дедлайн' },
-en: { today:'Today', calendar:'Calendar', money:'Money', more:'More', add:'Add', event:'Event', plan:'Plan', expense:'Expense', hi:'Hi there!', next:'Next class in', min:'min', nonext:'No more classes today', room:'room', deadlines:'Deadlines', nodl:'No deadlines', magic:'Coming soon: send a chat message, photo or voice note and the agent creates the event', soon:'Soon', noclass:'Nothing planned', title:'Title', date:'Date', time:'Time', amount:'Amount, ₸', cat:'Category', note:'Note', save:'Save', close:'Close', del:'Delete', settings:'Settings', lang:'Язык · Language', balance:'Money left, ₸', payday:'Next stipend date', termEnd:'Last day of classes', exp:'Export data', wipe:'Delete all data', wipeq:'Delete all plans and expenses?', priv:'Your data stays in your browser and is never sent anywhere.', perDay:'You can spend per day', left:'Balance', until:'until', spent:'Spent today', of:'of', where:'Where the money goes', last:'Recent expenses', noexp:'No expenses yet', hint:'Set your balance and stipend date in Settings', food:'Food', transport:'Transport', fun:'Fun', other:'Other', lClass:'Classes', lOwn:'Personal', lPlan:'Deadline' }
+ru: { today:'Сегодня', calendar:'Календарь', money:'Деньги', more:'Ещё', add:'Добавить', event:'Событие', plan:'План', expense:'Расход', hi:'Привет!', hello:'Привет', loginTitle:'Вход', loginSub:'Войдите, чтобы увидеть своё расписание и планы', regTitle:'Создать аккаунт', regSub:'Данные хранятся отдельно для каждого аккаунта', name:'Имя', email:'Почта', pass:'Пароль', passHint:'Минимум 8 символов', loginBtn:'Войти', regBtn:'Создать аккаунт', haveAcc:'Уже есть аккаунт?', noAcc:'Нет аккаунта?', logout:'Выйти', delacc:'Удалить аккаунт', delaccq:'Удалить аккаунт и все его данные? Это нельзя отменить.', localNote:'Аккаунт хранится только в этом браузере. На другом устройстве нужно создать новый.', errEmail:'Проверьте адрес почты', errName:'Введите имя', errPass:'Пароль должен быть не короче 8 символов', errExists:'Аккаунт с такой почтой уже есть. Войдите', errBad:'Неверная почта или пароль', errCrypto:'Браузер не поддерживает безопасный вход. Откройте сайт по https', storeWarn:'Браузер не даёт сохранять данные (приватный режим или запрет хранилища). После закрытия вкладки всё пропадёт.', next:'Следующая пара через', min:'мин', nonext:'Пар больше нет', room:'ауд.', deadlines:'Дедлайны', nodl:'Дедлайнов нет', magic:'Скоро: пришли сообщение из чата, фото или голос — агент сам создаст событие', soon:'Скоро', noclass:'Ничего нет', title:'Название', date:'Дата', time:'Время', amount:'Сумма, ₸', cat:'Категория', note:'Заметка', save:'Сохранить', close:'Закрыть', del:'Удалить', settings:'Настройки', lang:'Язык · Language', balance:'Остаток денег, ₸', payday:'Следующая стипендия', termEnd:'Последний день занятий', exp:'Экспорт данных', wipe:'Удалить все данные', wipeq:'Удалить все планы и расходы?', priv:'Данные хранятся только в вашем браузере и никуда не отправляются.', perDay:'Можно тратить в день', left:'Остаток', until:'до', spent:'Сегодня потрачено', of:'из', where:'Куда уходят деньги', last:'Последние траты', noexp:'Трат пока нет', hint:'Укажите остаток и дату стипендии в настройках', food:'Еда', transport:'Транспорт', fun:'Развлечения', other:'Другое', lClass:'Пары', lOwn:'Личное', lPlan:'Дедлайн' },
+en: { today:'Today', calendar:'Calendar', money:'Money', more:'More', add:'Add', event:'Event', plan:'Plan', expense:'Expense', hi:'Hi there!', hello:'Hi', loginTitle:'Log in', loginSub:'Log in to see your schedule and plans', regTitle:'Create account', regSub:'Data is stored separately for each account', name:'Name', email:'Email', pass:'Password', passHint:'At least 8 characters', loginBtn:'Log in', regBtn:'Create account', haveAcc:'Already have an account?', noAcc:'No account yet?', logout:'Log out', delacc:'Delete account', delaccq:'Delete the account and all its data? This cannot be undone.', localNote:'The account lives only in this browser. On another device you need to create a new one.', errEmail:'Check the email address', errName:'Enter your name', errPass:'Password must be at least 8 characters', errExists:'An account with this email already exists. Log in', errBad:'Wrong email or password', errCrypto:'Your browser does not support secure login. Open the site over https', storeWarn:'Your browser blocks saving data (private mode or storage disabled). Everything will be lost when you close the tab.', next:'Next class in', min:'min', nonext:'No more classes today', room:'room', deadlines:'Deadlines', nodl:'No deadlines', magic:'Coming soon: send a chat message, photo or voice note and the agent creates the event', soon:'Soon', noclass:'Nothing planned', title:'Title', date:'Date', time:'Time', amount:'Amount, ₸', cat:'Category', note:'Note', save:'Save', close:'Close', del:'Delete', settings:'Settings', lang:'Язык · Language', balance:'Money left, ₸', payday:'Next stipend date', termEnd:'Last day of classes', exp:'Export data', wipe:'Delete all data', wipeq:'Delete all plans and expenses?', priv:'Your data stays in your browser and is never sent anywhere.', perDay:'You can spend per day', left:'Balance', until:'until', spent:'Spent today', of:'of', where:'Where the money goes', last:'Recent expenses', noexp:'No expenses yet', hint:'Set your balance and stipend date in Settings', food:'Food', transport:'Transport', fun:'Fun', other:'Other', lClass:'Classes', lOwn:'Personal', lPlan:'Deadline' }
 };
 // категории расходов
 var CATS = ['food', 'transport', 'fun', 'other'];
@@ -26,23 +28,81 @@ var ymd = function (d) { return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '
 var pd = function (s) { var a = s.split('-'); return new Date(+a[0], +a[1] - 1, +a[2]); };
 var uid = function () { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); };
 var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-// S: все данные юзера. ui: что сейчас открыто (не сохраняется)
-var S = load();
+// R: всё хранилище (аккаунты, язык). S: данные того, кто вошёл. ui: что открыто сейчас (не сохраняется)
+var R = loadRoot();
+var S = null;
+var storageOk = true;
+try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); } catch (e) { storageOk = false; }
+openSession();
 var now0 = new Date();
-var ui = { scr: 'home', y: now0.getFullYear(), m: now0.getMonth(), sel: ymd(now0), sheet: false, mode: 'event', sdate: ymd(now0) };
-var T = function (k) { return L[S.lang][k]; };
-var loc = function () { return S.lang === 'ru' ? 'ru-RU' : 'en-US'; };
+var ui = { scr: 'home', y: now0.getFullYear(), m: now0.getMonth(), sel: ymd(now0), sheet: false, mode: 'event', sdate: ymd(now0), auth: Object.keys(R.users).length ? 'login' : 'register', err: '', form: null, busy: false };
+var T = function (k) { return L[R.lang][k]; };
+var loc = function () { return R.lang === 'ru' ? 'ru-RU' : 'en-US'; };
 var money = function (n) { return Math.round(n).toLocaleString(loc()) + ' ₸'; };
 var $ = function (id) { return document.getElementById(id); };
 
-// достаём данные из браузера, если пусто — берём стандартные
-function load() {
-var d = { lang: 'ru', termEnd: '2026-12-18', balance: 0, payday: ymd(new Date(Date.now() + 14 * 864e5)), items: [], exp: [] };
+// достаём хранилище из браузера, если пусто — берём стандартное
+function loadRoot() {
+var d = { lang: 'ru', users: {}, data: {}, session: null };
 try { var s = JSON.parse(localStorage.getItem(KEY)); if (s) Object.assign(d, s); } catch (e) {}
 return d;
 }
+// стандартные данные нового аккаунта
+function defaults() {
+return { termEnd: '2026-12-18', balance: 0, payday: ymd(new Date(Date.now() + 14 * 864e5)), items: [], exp: [] };
+}
+// если кто-то уже входил раньше, поднимаем его данные
+function openSession() {
+if (!(R.session && R.users[R.session])) { R.session = null; S = null; return; }
+S = Object.assign(defaults(), R.data[R.session]);
+}
 // сохраняем после любого изменения
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function save() {
+if (S && R.session) R.data[R.session] = S;
+try { localStorage.setItem(KEY, JSON.stringify(R)); storageOk = true; } catch (e) { storageOk = false; }
+}
+
+// аккаунты: пароль нигде не хранится, только его хэш (PBKDF2 + случайная соль)
+function toHex(buf) { var a = new Uint8Array(buf), s = ''; for (var i = 0; i < a.length; i++) s += (a[i] < 16 ? '0' : '') + a[i].toString(16); return s; }
+function fromHex(h) { var a = new Uint8Array(h.length / 2); for (var i = 0; i < a.length; i++) a[i] = parseInt(h.substr(i * 2, 2), 16); return a; }
+function same(a, b) { if (a.length !== b.length) return false; var r = 0; for (var i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i); return r === 0; }
+function hashPass(pass, saltHex) {
+return crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveBits']).then(function (k) {
+return crypto.subtle.deriveBits({ name: 'PBKDF2', salt: fromHex(saltHex), iterations: 150000, hash: 'SHA-256' }, k, 256);
+}).then(toHex);
+}
+function authFail(k) { ui.err = k; ui.busy = false; render(); }
+// вход и регистрация: читаем поля, проверяем, сверяем хэш
+function doAuth(mode) {
+if (ui.busy) return;
+var g = function (id) { var el = $(id); return el ? el.value : ''; };
+var email = g('a-email').trim().toLowerCase(), pass = g('a-pass'), name = g('a-name').trim();
+ui.form = { name: name, email: email };
+ui.err = '';
+if (typeof crypto === 'undefined' || !crypto.subtle) return authFail('errCrypto');
+if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return authFail('errEmail');
+ui.busy = true;
+if (mode === 'register') {
+if (!name) return authFail('errName');
+if (pass.length < 8) return authFail('errPass');
+if (R.users[email]) return authFail('errExists');
+var salt = toHex(crypto.getRandomValues(new Uint8Array(16)));
+return hashPass(pass, salt).then(function (h) {
+var first = !Object.keys(R.users).length, d = defaults();
+if (first) { try { var old = JSON.parse(localStorage.getItem(OLDKEY)); if (old) { delete old.lang; d = Object.assign(d, old); } } catch (e) {} }
+R.users[email] = { name: name, salt: salt, hash: h, created: Date.now() };
+R.data[email] = d; R.session = email;
+ui.scr = 'home'; ui.form = null; ui.busy = false;
+openSession(); save(); render();
+}).catch(function () { authFail('errCrypto'); });
+}
+var u = R.users[email];
+return hashPass(pass, u ? u.salt : '00000000000000000000000000000000').then(function (h) {
+if (!u || !same(h, u.hash)) return authFail('errBad');
+R.session = email; ui.scr = 'home'; ui.form = null; ui.busy = false;
+openSession(); save(); render();
+}).catch(function () { authFail('errCrypto'); });
+}
 
 // собираем всё за день: пары + свои события и планы
 function rows(d) {
@@ -81,7 +141,7 @@ var df = (+nx.s.slice(0, 2) * 60 + +nx.s.slice(3)) - (n.getHours() * 60 + n.getM
 head = '<div class="mut">' + T('next') + ' ' + (df < 60 ? df + ' ' + T('min') : nx.s) + '</div><div style="font-size:22px;font-weight:600;margin-top:4px">' + esc(nx.t) + '</div><div class="mut" style="font-size:13px">' + nx.s + ' · ' + esc(nx.sub) + '</div>';
 } else head = '<div style="font-size:18px;font-weight:600">' + T('nonext') + '</div>';
 var dl = S.items.filter(function (i) { return i.type === 'plan' && i.date >= ymd(n); }).sort(function (a, b) { return a.date.localeCompare(b.date); }).slice(0, 4);
-return '<div class="row"><div><div class="brand">SASDU</div><div class="mut" style="font-size:13px">' + n.toLocaleDateString(loc(), { weekday: 'long', day: 'numeric', month: 'long' }) + '</div><h1>' + T('hi') + '</h1></div>' +
+return '<div class="row"><div><div class="brand">SASDU</div><div class="mut" style="font-size:13px">' + n.toLocaleDateString(loc(), { weekday: 'long', day: 'numeric', month: 'long' }) + '</div><h1>' + hello() + '</h1></div>' +
 '<button class="ib" data-a="go" data-v="set" aria-label="' + T('settings') + '">' + ic(ICON.gear) + '</button></div>' +
 '<div class="dark">' + head + '</div>' +
 '<div class="blue"><div style="line-height:1.3">' + T('magic') + '</div></div>' +
@@ -125,15 +185,40 @@ return '<h1 style="min-height:44px;display:flex;align-items:center">' + T('money
 (last ? '<div><h2 style="margin-bottom:8px">' + T('last') + '</h2><div class="card">' + last + '</div></div>' : '');
 }
 
-// настройки: язык, остаток, даты, экспорт и удаление
+// вход и регистрация (то, что видно, пока не вошёл)
+function authScr() {
+var reg = ui.auth === 'register', f = ui.form || {};
+var field = function (id, label, type, val, ac, extra) { return '<label>' + label + '<input id="' + id + '" type="' + type + '" value="' + esc(val || '') + '" autocomplete="' + ac + '"' + (extra || '') + '></label>'; };
+return '<div class="row"><div class="brand">SASDU</div><div class="lg">' + ['ru', 'en'].map(function (l) { return '<button data-a="lang" data-v="' + l + '"' + (R.lang === l ? ' class="on"' : '') + '>' + l.toUpperCase() + '</button>'; }).join('') + '</div></div>' +
+'<div><h1>' + T(reg ? 'regTitle' : 'loginTitle') + '</h1><p class="mut" style="margin:6px 0 0;font-size:14px">' + T(reg ? 'regSub' : 'loginSub') + '</p></div>' +
+'<form class="card pad" data-f="' + (reg ? 'register' : 'login') + '" style="display:flex;flex-direction:column;gap:14px" novalidate>' +
+(reg ? field('a-name', T('name'), 'text', f.name, 'name', ' maxlength="40"') : '') +
+field('a-email', T('email'), 'email', f.email, 'email', ' inputmode="email" autocapitalize="off"') +
+field('a-pass', T('pass'), 'password', '', reg ? 'new-password' : 'current-password') +
+(reg ? '<span class="mut">' + T('passHint') + '</span>' : '') +
+(ui.err ? '<div class="err" role="alert">' + T(ui.err) + '</div>' : '') +
+'<button class="btn" type="submit">' + T(reg ? 'regBtn' : 'loginBtn') + '</button></form>' +
+'<div class="row" style="justify-content:center;gap:4px"><span class="mut" style="font-size:14px">' + T(reg ? 'haveAcc' : 'noAcc') + '</span><button class="link" data-a="authmode" data-v="' + (reg ? 'login' : 'register') + '">' + T(reg ? 'loginBtn' : 'regBtn') + '</button></div>' +
+'<p class="mut" style="margin:0;text-align:center">' + T('localNote') + '</p>';
+}
+// карточка аккаунта в настройках
+function accountCard() {
+var u = R.users[R.session];
+return '<div class="card pad row"><div style="min-width:0"><b>' + esc(u.name) + '</b><div class="mut" style="overflow-wrap:anywhere">' + esc(R.session) + '</div></div><button class="sm" data-a="logout">' + T('logout') + '</button></div>';
+}
+// привет с именем
+function hello() { var u = R.users[R.session]; return T('hello') + (u ? ', ' + esc(u.name) : '') + '!'; }
+
+// настройки: аккаунт, язык, остаток, даты, экспорт и удаление
 function settings() {
 return '<h1 style="min-height:44px;display:flex;align-items:center">' + T('settings') + '</h1>' +
+accountCard() +
 '<div><div class="mut" style="margin-bottom:8px">' + T('lang') + '</div><div style="display:flex;flex-direction:column;gap:2px">' +
-['ru', 'en'].map(function (l) { return '<button class="opt' + (S.lang === l ? ' on' : '') + '" data-a="lang" data-v="' + l + '">' + (l === 'ru' ? 'Русский' : 'English') + (S.lang === l ? '<span style="color:#2F5BFF">✓</span>' : '') + '</button>'; }).join('') + '</div></div>' +
+['ru', 'en'].map(function (l) { return '<button class="opt' + (R.lang === l ? ' on' : '') + '" data-a="lang" data-v="' + l + '">' + (l === 'ru' ? 'Русский' : 'English') + (R.lang === l ? '<span style="color:#2F5BFF">✓</span>' : '') + '</button>'; }).join('') + '</div></div>' +
 '<label>' + T('balance') + '<input type="number" inputmode="decimal" data-k="balance" value="' + S.balance + '"></label>' +
 '<label>' + T('payday') + '<input type="date" data-k="payday" value="' + S.payday + '"></label>' +
 '<label>' + T('termEnd') + '<input type="date" data-k="termEnd" value="' + S.termEnd + '"></label>' +
-'<button class="btn g" data-a="export">' + T('exp') + '</button><button class="btn g" style="color:#D9480F" data-a="wipe">' + T('wipe') + '</button>' +
+'<button class="btn g" data-a="export">' + T('exp') + '</button><button class="btn g" style="color:#B3350A" data-a="wipe">' + T('wipe') + '</button><button class="btn g" style="color:#B3350A" data-a="delacc">' + T('delacc') + '</button>' +
 '<p class="mut" style="margin:0">' + T('priv') + '</p>';
 }
 
@@ -149,9 +234,17 @@ return '<div class="sh" role="dialog" aria-modal="true"><div class="row"><h2 sty
 
 // перерисовываем страницу, зовём после любого действия
 function render() {
-document.documentElement.lang = S.lang;
+document.documentElement.lang = R.lang;
+var warn = storageOk ? '' : '<div class="warn" role="alert">' + T('storeWarn') + '</div>';
+if (!S) {
+$('app').innerHTML = warn + authScr();
+$('nav').hidden = true; $('nav').innerHTML = '';
+ui.sheet = false; $('sheet').hidden = true; $('sheet').innerHTML = '';
+return;
+}
+$('nav').hidden = false;
 var map = { home: home, cal: cal, money: moneyScr, set: settings };
-$('app').innerHTML = map[ui.scr]();
+$('app').innerHTML = warn + map[ui.scr]();
 var tabs = [['home', 'today'], ['cal', 'calendar'], null, ['money', 'money'], ['set', 'more']];
 $('nav').innerHTML = tabs.map(function (t) {
 if (!t) return '<button class="plus" data-a="sheet" aria-label="' + T('add') + '">' + ic(ICON.plus) + '</button>';
@@ -191,7 +284,10 @@ else if (a === 'mode') ui.mode = v;
 else if (a === 'save') { if (!saveForm()) return; }
 else if (a === 'day') { ui.sel = v; var d = pd(v); ui.y = d.getFullYear(); ui.m = d.getMonth(); }
 else if (a === 'mon') { var nd = new Date(ui.y, ui.m + Number(v), 1); ui.y = nd.getFullYear(); ui.m = nd.getMonth(); }
-else if (a === 'lang') { S.lang = v; save(); }
+else if (a === 'lang') { R.lang = v; save(); }
+else if (a === 'authmode') { ui.auth = v; ui.err = ''; }
+else if (a === 'logout') { R.session = null; S = null; ui.scr = 'home'; ui.auth = 'login'; ui.err = ''; ui.form = null; ui.sheet = false; save(); }
+else if (a === 'delacc') { if (!confirm(T('delaccq'))) return; var em = R.session; delete R.users[em]; delete R.data[em]; R.session = null; S = null; ui.scr = 'home'; ui.auth = 'register'; ui.err = ''; ui.form = null; save(); }
 else if (a === 'del') { S.items = S.items.filter(function (i) { return i.id !== v; }); save(); }
 else if (a === 'wipe') { if (!confirm(T('wipeq'))) return; S.items = []; S.exp = []; S.balance = 0; save(); }
 else if (a === 'export') {
@@ -201,6 +297,12 @@ l.download = 'student-assistant-data.json'; l.click();
 return;
 }
 render();
+});
+// отправка формы входа или регистрации (в том числе по enter)
+document.addEventListener('submit', function (e) {
+e.preventDefault();
+var m = e.target.dataset && e.target.dataset.f;
+if (m) doAuth(m);
 });
 // поля настроек сохраняются сразу, как только поменял
 document.addEventListener('change', function (e) {
